@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Black Hat Weather App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Leaflet CSS for the map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    body { background: #181818; color: #e0e0e0; font-family: 'Share Tech Mono', monospace; margin:0; }
+    #matrix-bg { position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:-1; }
+    .container { max-width: 400px; margin: 40px auto 0 auto; background: rgba(24,24,24,0.92); border-radius:16px; box-shadow:0 2px 24px #00ff4160; padding:32px; }
+    h1 { text-align:center; color:#00ff41; letter-spacing:2px; }
+    #weatherForm { display:flex; gap:8px; margin-bottom:14px; }
+    #cityInput { flex:1; border-radius:6px; border:1px solid #00ff41; padding:8px; background:#222; color:#00ff41; }
+    #weatherResult { min-height:120px; margin-bottom:12px; transition:opacity 0.2s; }
+    #spinner { display:none; justify-content:center; align-items:center; font-size:32px; color:#00ff41; margin-bottom:12px; }
+    .bh-fade { animation:fadein 1s; }
+    @keyframes fadein { from { opacity:0 } to { opacity:1 } }
+    .bh-weather-icon { width:64px; vertical-align:middle; }
+    .bh-weather-details { margin-top:8px; }
+    .bh-info-row { display:flex; justify-content:space-between; margin:2px 0; }
+    #locateBtn { background:#222; color:#00ff41; border:1px solid #00ff41; border-radius:6px; padding:8px 12px; cursor:pointer; transition:background 0.2s; }
+    #locateBtn:hover { background:#00ff4120; }
+    #map { height: 300px; width: 100%; margin-top:20px; display:none; border-radius:8px; overflow:hidden; }
+  </style>
+</head>
+<body>
+  <canvas id="matrix-bg"></canvas>
+  <div class="container">
+    <h1>Black Hat Weather App</h1>
+    <form id="weatherForm" autocomplete="off">
+      <input type="text" id="cityInput" placeholder="Enter city in Philippines..." required />
+      <button type="submit" id="searchBtn">Search</button>
+      <button type="button" id="locateBtn">Geo Locate</button>
+    </form>
+    <div id="spinner">⏳</div>
+    <div id="weatherResult"></div>
+    <div id="map"></div>
+  </div>
+  <!-- Leaflet JS for the map -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <!-- Your matrix rain background JS (if used) -->
+  <script src="matrix.js"></script>
+  <!-- Your weather app JS -->
+  <script src="app.js"></script>
+</body>
+</html>

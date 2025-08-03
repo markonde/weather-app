@@ -1,0 +1,197 @@
+body {
+  font-family: 'Share Tech Mono', monospace, Arial, sans-serif;
+  margin: 0;
+  background: #0f0f0f;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+#matrix-bg {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  z-index: 0;
+  background: transparent;
+  pointer-events: none;
+}
+.bh-container {
+  position: relative;
+  z-index: 2;
+  background: rgba(18, 24, 18, 0.89);
+  border-radius: 21px;
+  box-shadow: 0 8px 42px rgba(0,255,120,0.14);
+  min-width: 320px;
+  max-width: 350px;
+  padding: 2.6rem 2rem 2.1rem 2rem;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border: 2px solid #00ff41;
+  margin: 3.5rem auto 2rem auto;
+  color: #00ff41;
+}
+.bh-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 2.05rem;
+  color: #00ff41;
+  letter-spacing: 1px;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 20px #00ff41, 0 0 8px #000;
+  font-weight: bold;
+}
+.bh-logo {
+  font-size: 2rem;
+  color: #00ff41;
+  margin-right: 0.23rem;
+  vertical-align: middle;
+  filter: drop-shadow(0 0 8px #00ff41);
+}
+form {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1.3rem;
+  flex-wrap: wrap;
+}
+input[type="text"] {
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1.5px solid #00ff41;
+  background: rgba(0,0,0,0.85);
+  color: #00ff41;
+  font-size: 1rem;
+  flex: 1;
+  font-family: 'Share Tech Mono', monospace;
+  outline: none;
+  min-width: 140px;
+  box-shadow: 0 0 8px #00ff4155;
+  transition: border 0.18s, box-shadow 0.18s;
+}
+input[type="text"]:focus {
+  border-color: #fff;
+  box-shadow: 0 0 12px #00ff41;
+  color: #fff;
+}
+.bh-btn {
+  background: #1a2e1a;
+  color: #00ff41;
+  border: 1.5px solid #00ff41;
+  border-radius: 8px;
+  padding: 0.8rem 1.18rem;
+  font-size: 1rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 0.3rem;
+  box-shadow: 0 2px 12px #00ff4140;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.22s, box-shadow 0.21s, transform 0.19s, color 0.17s;
+}
+.bh-btn:active::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%,-50%);
+  width: 0; height: 0;
+  background: rgba(0,255,65,0.25);
+  border-radius: 50%;
+  animation: ripple 0.6s linear;
+  z-index: 2;
+}
+@keyframes ripple {
+  0% {width: 0; height: 0; opacity: 0.7;}
+  60% {width: 120px; height: 120px; opacity: 0.32;}
+  100% {width: 240px; height: 240px; opacity: 0;}
+}
+.bh-btn:hover {
+  background: #00ff41;
+  color: #0f0f0f;
+  box-shadow: 0 4px 24px #00ff4144, 0 0 12px #00ff41;
+  transform: scale(1.05);
+}
+.bh-locate-btn {
+  background: #222;
+  color: #00ff41;
+  border: 1.5px solid #00ff41;
+}
+.bh-locate-btn:hover {
+  background: #00ff41;
+  color: #222;
+}
+.bh-result {
+  margin-top: 1.1rem;
+  font-size: 1.13rem;
+  color: #00ff41;
+  min-height: 70px;
+  transition: opacity 0.5s;
+  opacity: 1;
+  font-family: 'Share Tech Mono', monospace;
+  text-shadow: 0 1px 2px #0007;
+}
+.bh-fade {
+  animation: fadeInWeather 0.7s;
+}
+@keyframes fadeInWeather {
+  from {opacity: 0; transform: translateY(18px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+.bh-weather-icon {
+  width: 68px;
+  height: 68px;
+  filter: drop-shadow(0 2px 16px #00ff41);
+  margin-bottom: 0.2rem;
+  border-radius: 50%;
+  background: #222;
+  border: 2px solid #00ff41;
+}
+.bh-weather-details {
+  margin-top: 0.7rem;
+  font-size: 1.01rem;
+  color: #00ff41;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  font-weight: 500;
+}
+.bh-info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.02rem;
+  color: #00ff41;
+  font-family: 'Share Tech Mono', monospace;
+}
+.bh-spinner {
+  margin: 1.2rem auto 0 auto;
+  width: 44px; height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bh-loader {
+  border: 4px solid #222;
+  border-top: 4px solid #00ff41;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: bh-spin 1s linear infinite;
+}
+@keyframes bh-spin {
+  0% { transform: rotate(0);}
+  100% { transform: rotate(360deg);}
+}
+@media (max-width: 500px) {
+  .bh-container {
+    min-width: 92vw;
+    max-width: 98vw;
+    padding: 1.6rem 0.7rem;
+    margin: 2rem auto 1rem auto;
+  }
+  form {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .bh-btn {
+    width: 100%;
+  }
+}
